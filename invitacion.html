@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cumarquito</title>
+    <link rel="icon" type="image/jpeg" href="nacho1.png">
+    <style>
+        :root {
+            --color-fondo: #0a0a0a;
+            --color-texto: #f0f0f0;
+            --color-confirmar: #4CAF50; /* Verde para confirmar */
+            --color-declinar: #e74c3c;  /* Rojo para declinar */
+            --color-mapa: #3498db;      /* Azul para el mapa */
+            --color-acento-claro: #ffdb58; /* Dorado/Amarillo para resaltar */
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #1c1c1c;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header-text {
+            text-align: left;
+        }
+        h1 {
+            color: var(--color-confirmar);
+            font-size: 2.5em;
+            margin: 0;
+            line-height: 1.1;
+        }
+        h2 { 
+            color: #ccc;
+            font-size: 1.2em;
+            margin: 5px 0 0 0;
+        }
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; 
+            object-fit: cover;
+            border: 4px solid var(--color-acento-claro); 
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        .seccion {
+            background: #282828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 5px solid var(--color-acento-claro);
+        }
+        .seccion strong {
+            color: var(--color-acento-claro); 
+        }
+        .seccion p {
+            margin: 5px 0;
+        }
+        .boton {
+            display: block;
+            width: 90%;
+            margin: 10px auto;
+            padding: 15px 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px #00000030;
+        }
+        .boton-confirmar {
+            background-color: var(--color-confirmar);
+            color: white;
+        }
+        .boton-declinar {
+            background-color: var(--color-declinar);
+            color: white;
+        }
+        .boton-mapa {
+            background-color: var(--color-mapa);
+            color: white;
+        }
+        .boton:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px #00000040;
+        }
+        .rsvp-title {
+            color: #FFD700;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        /* Estilos del Contador */
+        #countdown-timer {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #FFD700;
+            padding: 10px;
+            background: #3a3a3a;
+            border-radius: 5px;
+        }
+        .countdown-item {
+            display: inline-block;
+            margin: 0 10px;
+        }
+        .countdown-number {
+            font-size: 2em;
+            display: block;
+        }
+        .countdown-label {
+            font-size: 0.5em;
+            text-transform: uppercase;
+            color: #ccc;
+        }
+        .logistica-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-text">
+            <h1>¡Marco Cumpleaños 19!</h1>
+        </div>
+        <img src="yo.jpg" alt="Foto de Marco, el cumpleañero" class="profile-pic">
+    </div>
+
+    <p>Te invito a celebrar mi cumpleaños con un <strong>fin de semana de relajo y naturaleza</strong>.</p>
+
+    <div class="seccion">
+        <p><strong>🗓️ Días:</strong> Sábado 06 y Domingo 07 de Diciembre.</p>
+        <p><strong>⏰ Hora:</strong> <strong>Lo que puedas</strong></p>
+        <p><strong>📍 Lugar:</strong> Los Lingues, San Fernando</p>
+    </div>
+
+    <a 
+        class="boton boton-mapa" 
+        href="https://www.google.com/maps/search/?api=1&query=-34.506638,-70.888111" 
+        target="_blank"
+    >
+        🗺️ VER UBICACIÓN DEL DESTINO EN GOOGLE MAPS 🗺️
+    </a>
+
+    <div class="seccion">
+        <h3>⏳ Cuenta Regresiva</h3>
+        <div id="countdown-timer"></div>
+    </div>
+
+    <div class="rsvp-title">
+        <p>🚨 <strong>Confirma o declina lo antes posible</strong></p>
+    </div>
+    
+    <a 
+        class="boton boton-confirmar" 
+        href="https://wa.me/56964734803?text=Hola+Marco%2C+CONFIRMO+mi+asistencia+a+tu+cumplea%C3%B1os+en+Los+Lingues." 
+        target="_blank"
+    >
+        ✅ SÍ, ¡VOY! (Confirmar Asistencia)
+    </a>
+    
+    <a 
+        class="boton boton-declinar" 
+        href="https://wa.me/56964734803?text=Hola+Marco%2C+NO+podr%C3%A9+asistir+a+tu+cumplea%C3%B1os+en+Los+Lingues." 
+        target="_blank"
+    >
+        ❌ NO PUEDO IR (Declinar)
+    </a>
+
+    <div class="seccion">
+        <h3>Logística (¡LEER!) 🚨</h3>
+        
+        <p style="text-align: center;"><img src="nacho.jpg" alt="Imagen de logística" class="logistica-img"></p>
+
+        <p><strong>Comida y Bebida:</strong> Yo me encargo de los snacks, bebidas y las comidas importantes del día. <strong>Claramente es mi responsabilidad.</strong></p>
+        
+        <p><strong>Alcohol:</strong> No se comprará alcohol. Si alguien quiere tomar, debe <strong>llevar o comprar de manera particular</strong> su propia bebida alcohólica.</p>
+
+        <p><strong>Transporte:</strong> Nos juntamos en <strong>Estación Central</strong>. Si vas directo a Los Lingues, avísame al confirmar para tenerte en cuenta en el conteo de cabidas.</p>
+
+        <p><strong>Alojamiento:</strong> Hay algunas camas, de manera opcional puedes llevar <strong>carpa para acampar</strong>. </p>
+        
+        <p><strong>Equipo Esencial:</strong></p>
+        <ul>
+            <li>Ropa de abrigo (las noches son frías).</li>
+            <li><strong>Traje de baño</strong> (¡Obligatorio!).</li>
+            <li><strong>Bloqueador</strong>.</li>
+            <li>Tu kit de higiene personal.</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // La fecha de la fiesta es el 06 de Diciembre de 2025 a las 08:00:00
+    // La fecha actual (Nov 21, 2025) es anterior, el contador funcionará bien.
+    var countDownDate = new Date("2025-12-06T08:00:00").getTime();
+
+    // Actualizar el contador cada 1 segundo
+    var x = setInterval(function() {
+
+        var now = new Date().getTime();
+        var distance = countDownDate - now;
+
+        // Cálculos de tiempo
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Mostrar el resultado en el elemento con id="countdown-timer"
+        document.getElementById("countdown-timer").innerHTML = 
+            "<div class='countdown-item'><span class='countdown-number'>" + days + "</span><span class='countdown-label'>DÍAS</span></div>" +
+            "<div class='countdown-item'><span class='countdown-number'>" + hours + "</span><span class='countdown-label'>HRS</span></div>" +
+            "<div class='countdown-item'><span class='countdown-number'>" + minutes + "</span><span class='countdown-label'>MIN</span></div>" +
+            "<div class='countdown-item'><span class='countdown-number'>" + seconds + "</span><span class='countdown-label'>SEG</span></div>";
+
+        // Si la cuenta regresiva termina
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("countdown-timer").innerHTML = "🎉 ¡LA FIESTA YA COMENZÓ!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
